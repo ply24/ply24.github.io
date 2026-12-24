@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /*
- * Local preview screenshots for the Ply24 review pack.
+ * Local preview screenshots for the Ply24 review pack (first 4 guides).
  *
  * Serves ./public on a random localhost port, opens it with Playwright
- * Chromium, and writes four full-page captures into ./review/.
+ * Chromium, writes full-page captures into ./review/, then crops the key
+ * Quick Reference boxes and SVG diagrams into focused review images.
  *
  * Run from the repo root:
  *   NODE_PATH=/path/to/node_modules node scripts/screenshot.cjs
@@ -79,6 +80,7 @@ async function capture(browser, baseUrl, opts) {
     innerWidth: window.innerWidth,
     scrollHeight: document.documentElement.scrollHeight,
     title: document.title,
+    h1Count: document.querySelectorAll("h1").length,
   }));
   await page.screenshot({ path: out, fullPage: true });
   await context.close();
@@ -88,10 +90,29 @@ async function capture(browser, baseUrl, opts) {
     viewport: `${width}x${height}`,
     fullPage: `${metrics.scrollWidth}x${metrics.scrollHeight}`,
     overflowX: metrics.scrollWidth - metrics.innerWidth,
+    h1Count: metrics.h1Count,
     externalRequests: external,
     problems,
     title: metrics.title,
   };
+}
+
+async function captureElement(browser, baseUrl, job) {
+  const { route, selector, out, width = 1120 } = job;
+  const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 2, locale: "en-US" });
+  const page = await context.newPage();
+  await page.goto(baseUrl + route, { waitUntil: "networkidle" });
+  const el = await page.$(selector);
+  if (!el) {
+    await context.close();
+    console.log(JSON.stringify({ route, selector, out: path.relative(ROOT, out), missing: true }));
+    return false;
+  }
+  await el.scrollIntoViewIfNeeded();
+  await el.screenshot({ path: out });
+  await context.close();
+  console.log(JSON.stringify({ route, selector, out: path.relative(ROOT, out), bytes: fs.statSync(out).size }));
+  return true;
 }
 
 (async () => {
@@ -103,8 +124,22 @@ async function capture(browser, baseUrl, opts) {
   const jobs = [
     { route: "/", width: 1440, height: 900, mobile: false, out: path.join(REVIEW_DIR, "home-desktop-1440.png") },
     { route: "/", width: 390, height: 844, mobile: true, out: path.join(REVIEW_DIR, "home-mobile-390.png") },
-    { route: "/games/sample-game-guide/", width: 1440, height: 900, mobile: false, out: path.join(REVIEW_DIR, "guide-desktop-1440.png") },
-    { route: "/games/sample-game-guide/", width: 390, height: 844, mobile: true, out: path.join(REVIEW_DIR, "guide-mobile-390.png") },
+    { route: "/games/minesweeper-tips-strategy/", width: 1440, height: 900, mobile: false, out: path.join(REVIEW_DIR, "minesweeper-tips-desktop-1440.png") },
+    { route: "/games/minesweeper-tips-strategy/", width: 390, height: 844, mobile: true, out: path.join(REVIEW_DIR, "minesweeper-tips-mobile-390.png") },
+    { route: "/games/sokoban-rules-strategy/", width: 1440, height: 900, mobile: false, out: path.join(REVIEW_DIR, "sokoban-desktop-1440.png") },
+    { route: "/games/pipe-puzzle-guide/", width: 1440, height: 900, mobile: false, out: path.join(REVIEW_DIR, "pipe-puzzle-desktop-1440.png") },
+    { route: "/games/google-minesweeper-guide/", width: 1440, height: 900, mobile: false, out: path.join(REVIEW_DIR, "google-minesweeper-desktop-1440.png") },
+    { route: "/games/google-minesweeper-guide/", width: 390, height: 844, mobile: true, out: path.join(REVIEW_DIR, "google-minesweeper-mobile-390.png") },
+    { route: "/categories/minesweeper-deduction/", width: 1440, height: 900, mobile: false, out: path.join(REVIEW_DIR, "category-minesweeper-desktop-1440.png") },
+    { route: "/categories/grid-logic-puzzles/", width: 1440, height: 900, mobile: false, out: path.join(REVIEW_DIR, "category-grid-logic-desktop-1440.png") },
+  ];
+  const crops = [
+    { route: "/games/minesweeper-tips-strategy/", selector: ".prose .quickref", out: path.join(REVIEW_DIR, "minesweeper-tips-quickref-1440.png") },
+    { route: "/games/minesweeper-tips-strategy/", selector: "figure.diagram", out: path.join(REVIEW_DIR, "minesweeper-tips-diagram-1440.png") },
+    { route: "/games/minesweeper-tips-strategy/", selector: "figure.diagram:nth-of-type(2)", out: path.join(REVIEW_DIR, "minesweeper-tips-wrong-flag-1440.png") },
+    { route: "/games/sokoban-rules-strategy/", selector: "figure.diagram", out: path.join(REVIEW_DIR, "sokoban-deadlocks-1440.png") },
+    { route: "/games/pipe-puzzle-guide/", selector: "figure.diagram", out: path.join(REVIEW_DIR, "pipe-puzzle-loose-end-1440.png") },
+    { route: "/games/google-minesweeper-guide/", selector: ".prose .quickref", out: path.join(REVIEW_DIR, "google-minesweeper-quickref-1440.png") },
   ];
   let failed = false;
   try {
@@ -112,7 +147,11 @@ async function capture(browser, baseUrl, opts) {
       const info = await capture(browser, baseUrl, job);
       const size = fs.statSync(path.join(ROOT, info.out)).size;
       console.log(JSON.stringify({ ...info, bytes: size }));
-      if (info.overflowX > 0 || info.externalRequests.length || info.problems.length) failed = true;
+      if (info.overflowX > 0 || info.externalRequests.length || info.problems.length || info.h1Count !== 1) failed = true;
+    }
+    for (const crop of crops) {
+      const ok = await captureElement(browser, baseUrl, crop);
+      if (!ok) failed = true;
     }
   } finally {
     await browser.close();

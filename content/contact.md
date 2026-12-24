@@ -7,15 +7,15 @@ lastmod: 2026-12-24
 
 We welcome corrections and suggestions from readers. If something in a guide is wrong, out of date, or unclear, tell us and we will look into it.
 
-## Email
+## How to reach us
 
-**[contact@ply24.github.io]** — placeholder email address. Replace it with the real address before launch.
+Open an issue on our public GitHub repository: **[ply24/ply24.github.io issues](https://github.com/ply24/ply24.github.io/issues)**. It is the fastest way to send a correction or a guide suggestion, and it lets us reply with a public record of the fix.
 
 ## What to include
 
 - **Corrections:** the URL of the guide and the sentence or section that needs fixing, plus the correct information if you have it (a link to the official game page is ideal).
 - **Guide suggestions:** the game name, the official page URL, and a short note about what you would like covered.
-- **Privacy or legal requests:** mention "Privacy" or "Terms" in the subject line so your message reaches the right place.
+- **Privacy or legal requests:** mention "Privacy" or "Terms" in the title so your message reaches the right place.
 
 ## What we cannot help with
 

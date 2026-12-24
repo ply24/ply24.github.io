@@ -1,18 +1,20 @@
 {{- /*
-  Reserved "Play area" / game zone.
-  Current stage: external link only (no iframe, no self-hosted game files).
-  After GameDistribution (or the developer) approves an embed, replace the
-  link button with the approved iframe inside this section. See README.md
-  ("Replacing placeholders") for the snippet and CSS.
+  "Play area" section: external link only (no iframe, no self-hosted game files).
+  The link comes from each guide's `game.play_url` / `game.name` front matter.
+  After the developer or distributor approves an embed, replace the link button
+  with the approved iframe inside this section.
 */ -}}
+{{- $g := .Params.game -}}
+{{- with $g }}
 <section id="game-area" class="game-area" aria-labelledby="game-area-title">
   <div class="game-area__copy">
     <p class="eyebrow eyebrow--light">Play area</p>
-    <h2 id="game-area-title">Where to play [Game Name]</h2>
-    <p class="game-area__note">Ply24 does not host or embed games yet. This button points to a placeholder page — replace it with the developer's official game URL before launch.</p>
+    <h2 id="game-area-title">Where to play {{ .name }}</h2>
+    <p class="game-area__note">Ply24 does not host or embed games. This button opens the game's official page in a new tab, where the game runs in your browser.</p>
   </div>
-  <a class="btn btn--light btn--lg" href="https://example.com/developer-page" target="_blank" rel="noopener noreferrer nofollow">
-    Play on Official Site <span aria-hidden="true">&rarr;</span>
+  <a class="btn btn--light btn--lg" href="{{ .play_url }}" target="_blank" rel="noopener">
+    {{ .play_label }} <span aria-hidden="true">&rarr;</span>
   </a>
-  {{ "<!-- GAME EMBED SLOT (reserved; do not self-host game files). After GameDistribution or the developer approves an embed, replace the external link button above with the approved <iframe> inside this section. See README.md > Replacing placeholders for the snippet and CSS. -->" | safeHTML }}
+  {{ "<!-- GAME EMBED SLOT (reserved; do not self-host game files). After the developer or distributor approves an embed, replace the external link button above with the approved <iframe> inside this section. -->" | safeHTML }}
 </section>
+{{- end }}

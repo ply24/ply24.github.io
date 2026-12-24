@@ -13,17 +13,13 @@
     {{- end }}
     <p class="meta">{{ len .Pages }} guide{{ if ne (len .Pages) 1 }}s{{ end }} in this category</p>
   </header>
-  {{- if .Pages }}
+  {{- with .Content }}
+  <div class="prose category-intro">{{ . }}</div>
+  {{- end }}
   <div class="guide-list">
-    {{ range .Pages.ByDate.Reverse }}
+    {{ range .Pages.ByWeight }}
       {{ partial "guide-card.html" (dict "page" .) }}
     {{ end }}
   </div>
-  {{- else }}
-  <p class="empty-note">No guides are listed in this category yet. [Placeholder — add the first guide here.]</p>
-  {{- end }}
-  {{- with .Content }}
-  <div class="prose">{{ . }}</div>
-  {{- end }}
 </div>
 {{ end }}

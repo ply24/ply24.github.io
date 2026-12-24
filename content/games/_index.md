@@ -1,7 +1,7 @@
 ---
 title: "Guides"
-description: "Every Ply24 guide in one place. Each guide covers controls, how to play, stage tips, common mistakes, and FAQ for one browser mini-game."
+description: "Every Ply24 guide in one place: Minesweeper strategy, Google Minesweeper controls, Sokoban rules and deadlocks, and Pipe Puzzle solving."
 date: 2026-12-24
 ---
 
-Every guide follows the same structure so you can find what you need in seconds: an overview, a control table with a diagram, step-by-step play instructions, stage tips, common mistakes, and a short FAQ.
+Every guide opens with a 30-second quick answer, then goes deeper with hand-drawn diagrams, device-by-device controls, a dated game-facts table, and short answers to the questions players search for most.

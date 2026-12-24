@@ -1,0 +1,12 @@
+{{- $g := .Page.Params.game -}}
+<table class="facts-table">
+  <caption>Game facts checked {{ $g.checked }}</caption>
+  <tbody>
+    <tr><th scope="row">Genre</th><td>{{ $g.genre }}</td></tr>
+    <tr><th scope="row">Platform</th><td>{{ $g.platform }}</td></tr>
+    <tr><th scope="row">Developer / licence</th><td>{{ $g.developer }}</td></tr>
+    <tr><th scope="row">Controls</th><td>{{ $g.controls }}</td></tr>
+    <tr><th scope="row">Official play link</th><td><a href="{{ $g.play_url }}" target="_blank" rel="noopener">{{ $g.play_label }}</a></td></tr>
+    <tr><th scope="row">Checked</th><td><time datetime="{{ $g.checked }}">{{ $g.checked }}</time></td></tr>
+  </tbody>
+</table>

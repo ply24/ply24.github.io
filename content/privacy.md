@@ -30,7 +30,7 @@ We do not sell personal information. We do not place advertising cookies or anal
 
 ## Third-party game embeds
 
-Today, Ply24 does not embed games; the "Play on Official Site" buttons are ordinary links to the developer's or distributor's page. If we add approved game embeds later, the embedded game may collect technical data under the game platform's own privacy policy. We will list the platforms in use on this page when that happens.
+Today, Ply24 does not embed games; the "Play area" buttons are ordinary links to the developer's, distributor's or open-source project's page. If we add approved game embeds later, the embedded game may collect technical data under the game platform's own privacy policy. We will list the platforms in use on this page when that happens.
 
 ## External links
 
@@ -50,4 +50,4 @@ We will update this page when we add or change services that affect privacy — 
 
 ## Contact
 
-Questions about this Privacy Policy can be sent to **[contact@ply24.github.io]** (placeholder address — replace before launch) or through our [Contact page](/contact/).
+Questions about this Privacy Policy can be sent through our [Contact page](/contact/) or by opening an issue on our [GitHub repository](https://github.com/ply24/ply24.github.io/issues).

@@ -1,0 +1,58 @@
+<svg class="diagram__svg" viewBox="0 0 600 240" role="img" aria-labelledby="dwf-title dwf-desc" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+  <title id="dwf-title">Why a number can look wrong after a loss: a crossed-out flag is not a mine</title>
+  <desc id="dwf-desc">A revealed 1 touches two tiles: one real black mine and one crossed-out red flag. The crossed-out flag marks a flag the player placed on a safe tile, so it does not count toward the 1. The 1 is correct.</desc>
+
+  <!-- 3x3 grid -->
+  <g stroke="#d5deec" stroke-width="1.5">
+    <rect x="28" y="32" width="52" height="52" fill="#eef3fb"/>
+    <rect x="80" y="32" width="52" height="52" fill="#eef3fb"/>
+    <rect x="132" y="32" width="52" height="52" fill="#eef3fb"/>
+    <rect x="28" y="84" width="52" height="52" fill="#eef3fb"/>
+    <rect x="132" y="84" width="52" height="52" fill="#eef3fb"/>
+    <rect x="28" y="136" width="52" height="52" fill="#eef3fb"/>
+    <rect x="80" y="136" width="52" height="52" fill="#eef3fb"/>
+    <rect x="132" y="136" width="52" height="52" fill="#eef3fb"/>
+  </g>
+
+  <!-- the 1 -->
+  <rect x="80" y="84" width="52" height="52" fill="#e7eefe" stroke="#b9cdf3" stroke-width="1.5"/>
+  <text x="106" y="120" font-size="28" font-weight="800" fill="#12203a" text-anchor="middle">1</text>
+
+  <!-- real mine (black bomb) -->
+  <rect x="132" y="84" width="52" height="52" fill="#ffffff" stroke="#8ea5c7" stroke-width="1.5"/>
+  <g transform="translate(158,110)">
+    <circle r="10" fill="#12203a"/>
+    <g stroke="#12203a" stroke-width="3" stroke-linecap="round">
+      <path d="M0 -15 v-5"/><path d="M0 15 v5"/><path d="M-15 0 h-5"/><path d="M15 0 h5"/>
+      <path d="M-10.6 -10.6 l-3.5 -3.5"/><path d="M10.6 -10.6 l3.5 -3.5"/>
+      <path d="M-10.6 10.6 l-3.5 3.5"/><path d="M10.6 10.6 l3.5 3.5"/>
+    </g>
+    <circle cx="-3.5" cy="-3.5" r="2.5" fill="#ffffff"/>
+  </g>
+
+  <!-- wrong flag (crossed out) -->
+  <rect x="80" y="136" width="52" height="52" fill="#fff1f1" stroke="#e05252" stroke-width="1.5"/>
+  <path d="M98 174 v-26" stroke="#7a8aa3" stroke-width="3" stroke-linecap="round"/>
+  <path d="M98 148 l14 5 l-14 5 z" fill="#9fb0c8"/>
+  <path d="M88 144 l36 36 M124 144 l-36 36" stroke="#d92626" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- legend -->
+  <g transform="translate(238,74)">
+    <circle cx="12" cy="0" r="8" fill="#12203a"/>
+    <circle cx="9.5" cy="-2.5" r="2" fill="#ffffff"/>
+  </g>
+  <text x="262" y="72" font-size="15" font-weight="800" fill="#12203a">Real mine (black bomb)</text>
+  <text x="262" y="92" font-size="14" fill="#2b3c57">Counts toward the 1. There is exactly one.</text>
+
+  <g transform="translate(240,132)">
+    <rect x="-14" y="-14" width="28" height="28" fill="#fff1f1" stroke="#e05252" stroke-width="1.5"/>
+    <path d="M-4 8 v-16" stroke="#7a8aa3" stroke-width="2.5"/>
+    <path d="M-4 -8 l8 3 l-8 3 z" fill="#9fb0c8"/>
+    <path d="M-10 -10 l20 20 M10 -10 l-20 20" stroke="#d92626" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <text x="262" y="128" font-size="15" font-weight="800" fill="#c62828">Wrong flag (crossed out)</text>
+  <text x="262" y="148" font-size="14" fill="#2b3c57">A flag you placed on a safe tile.</text>
+  <text x="262" y="168" font-size="14" fill="#2b3c57">It is not a mine and does NOT count.</text>
+
+  <text x="28" y="222" font-size="15" font-weight="700" fill="#1a3fa8">The 1 is correct: it touches one real mine and one crossed-out flag.</text>
+</svg>

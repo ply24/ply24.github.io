@@ -2,11 +2,11 @@
 <section class="hero">
   <div class="container hero__inner">
     <div class="hero__copy">
-      <p class="eyebrow">Browser mini-game guides</p>
-      <h1>Clear, original guides for <span class="hl">[Category Name]</span> games</h1>
-      <p class="hero__lead">Ply24 explains controls, first-round strategy, and the small mistakes that cost you runs — in short guides you can finish before the game finishes loading.</p>
+      <p class="eyebrow">Browser puzzle game guides</p>
+      <h1>Clear, original guides for <span class="hl">puzzle</span> browser games</h1>
+      <p class="hero__lead">Ply24 answers the questions players actually search: why the board says that, how the controls work on a phone, and the pattern or rule that ends the frustration — in short guides you can finish before the game finishes loading.</p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="{{ "/games/sample-game-guide/" | relURL }}">Read the sample guide <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--primary" href="{{ "/games/" | relURL }}">Read the guides <span aria-hidden="true">&rarr;</span></a>
         <a class="btn btn--ghost" href="{{ "/categories/" | relURL }}">Browse categories</a>
       </div>
       <ul class="hero__facts">
@@ -28,7 +28,7 @@
     {{- $featured = $featured | append (dict "page" . "meta" $g) -}}
   {{- end -}}
 {{- end -}}
-{{ "<!-- HOMEPAGE FEATURED GAMES (hidden slot): nothing below renders while data/featured_games.toml has no games — the homepage stays clean and complete without placeholder blocks. To turn this section on after GameDistribution approval: add one inline-table entry to `games` in data/featured_games.toml with title, slug (without the -guide suffix), provider and blurb, and publish its guide at /games/<slug>-guide/. Each card then renders automatically as a static link to /games/<slug>-guide/ (zero JS, no iframes on the homepage). -->" | safeHTML }}
+{{ "<!-- HOMEPAGE FEATURED GAMES (hidden slot): nothing below renders while data/featured_games.toml has no games — the homepage stays clean and complete without unfinished blocks. To turn this section on after GameDistribution approval: add one inline-table entry to `games` in data/featured_games.toml with title, slug (without the -guide suffix), provider and blurb, and publish its guide at /games/<slug>-guide/. Each card then renders automatically as a static link to /games/<slug>-guide/ (zero JS, no iframes on the homepage). -->" | safeHTML }}
 {{- with $featured -}}
 <section class="section section--featured" id="featured-games" aria-labelledby="featured-heading">
   <div class="container">
@@ -63,13 +63,13 @@
     <div class="section-head">
       <div>
         <h2 id="cats-heading">Browse by category</h2>
-        <p>Two placeholder categories are ready. Swap the names when the final game list is confirmed.</p>
+        <p>Two categories, organized by how you solve: deduction on Minesweeper boards, and step-by-step grid logic.</p>
       </div>
       <a class="section-head__link" href="{{ "/categories/" | relURL }}">All categories <span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="cat-grid">
       {{ with site.GetPage "/categories" }}
-        {{ range $i, $p := .Pages }}
+        {{ range $i, $p := .Pages.ByWeight }}
           {{ partial "cat-card.html" (dict "page" $p "index" $i) }}
         {{ end }}
       {{ end }}
@@ -82,13 +82,13 @@
     <div class="section-head">
       <div>
         <h2 id="latest-heading">Latest guides</h2>
-        <p>Fresh walkthroughs, written and updated in house. Every guide follows the same seven-part layout.</p>
+        <p>Hand-written walkthroughs, checked against the current game and dated on every page.</p>
       </div>
       <a class="section-head__link" href="{{ "/games/" | relURL }}">All guides <span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="guide-list">
       {{ $guides := where site.RegularPages "Section" "games" }}
-      {{ range $guides.ByDate.Reverse }}
+      {{ range $guides.ByWeight }}
         {{ partial "guide-card.html" (dict "page" .) }}
       {{ end }}
     </div>
@@ -104,12 +104,12 @@
       </div>
     </div>
     <ol class="feature-grid">
-      <li class="feature"><span class="feature__num">01</span><h3>Game intro</h3><p>What the game is, who made it, and what a round looks like.</p></li>
-      <li class="feature"><span class="feature__num">02</span><h3>Controls</h3><p>A clean table plus a hand-drawn key map, desktop and mobile.</p></li>
-      <li class="feature"><span class="feature__num">03</span><h3>How to play</h3><p>Numbered steps that take you from first load to a clean run.</p></li>
-      <li class="feature"><span class="feature__num">04</span><h3>Stage tips</h3><p>Small adjustments that make later stages feel much easier.</p></li>
-      <li class="feature"><span class="feature__num">05</span><h3>Common mistakes</h3><p>The habits that trip up new players, and how to drop them.</p></li>
-      <li class="feature"><span class="feature__num">06</span><h3>FAQ</h3><p>Short answers to the questions people ask before they start.</p></li>
+      <li class="feature"><span class="feature__num">01</span><h3>Quick answer box</h3><p>The short version first: the key rule, pattern or board facts in 30 seconds.</p></li>
+      <li class="feature"><span class="feature__num">02</span><h3>Hand-drawn diagrams</h3><p>Inline diagrams that show the pattern, deadlock or loose end instead of describing it.</p></li>
+      <li class="feature"><span class="feature__num">03</span><h3>Controls by device</h3><p>Desktop, trackpad and phone controls separated, with 2026 touch behaviour noted.</p></li>
+      <li class="feature"><span class="feature__num">04</span><h3>Strategy and fixes</h3><p>The deduction patterns, solving order and deadlock checks that stop the frustration.</p></li>
+      <li class="feature"><span class="feature__num">05</span><h3>Game facts table</h3><p>Genre, platform, licence and a link to an official or open-source build, dated when checked.</p></li>
+      <li class="feature"><span class="feature__num">06</span><h3>Real player FAQ</h3><p>Short answers to the exact questions players search for after a loss or a stuck level.</p></li>
     </ol>
   </div>
 </section>

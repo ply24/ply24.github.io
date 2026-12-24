@@ -1,0 +1,9 @@
+{{- $p := .Page -}}
+<div class="faq-list">
+{{- range $p.Params.faq }}
+<div class="faq-item">
+<h3>{{ .q }}</h3>
+<p>{{ .a }}</p>
+</div>
+{{- end }}
+</div>

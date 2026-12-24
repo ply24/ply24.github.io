@@ -11,7 +11,7 @@ enableRobotsTXT = true
 
 [params]
   tagline = "Browser mini-game guides"
-  description = "Ply24 publishes clear, original guides for [Category Name] browser mini-games — controls, how to play, stage tips, and answers, without downloads or clutter."
+  description = "Ply24 publishes clear, original guides for browser puzzle games — controls, rules, strategy patterns, step-by-step diagrams, and answers, without downloads or clutter."
   # Ads stay OFF (enableAds = false). GA4 is wired in production deploys only;
   # local builds therefore contain zero ad scripts and zero analytics.
   enableAds = false

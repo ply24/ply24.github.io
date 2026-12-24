@@ -1,0 +1,84 @@
+<svg class="diagram__svg" viewBox="0 0 600 312" role="img" aria-labelledby="d121-title d121-desc" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+  <title id="d121-title">The 1-2-1 pattern before and after deduction</title>
+  <desc id="d121-desc">Before: a row of three numbers, 1, 2, 1, sits against a wall with three covered tiles A, B and C directly below. After: the outer tiles A and C are mines and the middle tile B is safe.</desc>
+
+  <!-- ===== BEFORE ===== -->
+  <text x="20" y="30" font-size="19" font-weight="800" fill="#12203a">BEFORE</text>
+  <text x="20" y="50" font-size="14" fill="#5d6f89">numbers along a wall</text>
+
+  <!-- wall -->
+  <rect x="20" y="62" width="150" height="24" fill="#33415c"/>
+  <text x="95" y="79" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">WALL</text>
+
+  <!-- number row -->
+  <g stroke="#b9cdf3" stroke-width="1.5">
+    <rect x="20" y="86" width="50" height="50" fill="#e7eefe"/>
+    <rect x="70" y="86" width="50" height="50" fill="#e7eefe"/>
+    <rect x="120" y="86" width="50" height="50" fill="#e7eefe"/>
+  </g>
+  <g font-size="26" font-weight="800" fill="#12203a" text-anchor="middle">
+    <text x="45" y="120">1</text>
+    <text x="95" y="120">2</text>
+    <text x="145" y="120">1</text>
+  </g>
+
+  <!-- covered row -->
+  <g stroke="#7f97bc" stroke-width="1.5">
+    <rect x="20" y="136" width="50" height="50" fill="#b7c6de"/>
+    <rect x="70" y="136" width="50" height="50" fill="#b7c6de"/>
+    <rect x="120" y="136" width="50" height="50" fill="#b7c6de"/>
+  </g>
+  <g font-size="20" font-weight="800" fill="#1a2b48" text-anchor="middle">
+    <text x="45" y="168">A</text>
+    <text x="95" y="168">B</text>
+    <text x="145" y="168">C</text>
+  </g>
+  <text x="95" y="206" font-size="13" fill="#5d6f89" text-anchor="middle">covered tiles</text>
+
+  <!-- arrow -->
+  <path d="M214 128 h74" stroke="#2456d8" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M286 120 l14 8 l-14 8 z" fill="#2456d8"/>
+
+  <!-- ===== AFTER ===== -->
+  <text x="340" y="30" font-size="19" font-weight="800" fill="#12203a">AFTER</text>
+  <text x="340" y="50" font-size="14" fill="#5d6f89">proven mines and a safe tile</text>
+
+  <rect x="340" y="62" width="150" height="24" fill="#33415c"/>
+  <text x="415" y="79" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">WALL</text>
+
+  <g stroke="#b9cdf3" stroke-width="1.5">
+    <rect x="340" y="86" width="50" height="50" fill="#e7eefe"/>
+    <rect x="390" y="86" width="50" height="50" fill="#e7eefe"/>
+    <rect x="440" y="86" width="50" height="50" fill="#e7eefe"/>
+  </g>
+  <g font-size="26" font-weight="800" fill="#12203a" text-anchor="middle">
+    <text x="365" y="120">1</text>
+    <text x="415" y="120">2</text>
+    <text x="465" y="120">1</text>
+  </g>
+
+  <!-- A: mine flag -->
+  <rect x="340" y="136" width="50" height="50" fill="#ffe7e7" stroke="#d95252" stroke-width="1.5"/>
+  <path d="M362 176 v-28" stroke="#12203a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M362 150 l17 6 l-17 6 z" fill="#d92626"/>
+  <!-- B: safe -->
+  <rect x="390" y="136" width="50" height="50" fill="#dcf5e4" stroke="#57a773" stroke-width="1.5"/>
+  <path d="M404 162 l8 9 l15 -18" stroke="#1f8a4c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- C: mine flag -->
+  <rect x="440" y="136" width="50" height="50" fill="#ffe7e7" stroke="#d95252" stroke-width="1.5"/>
+  <path d="M462 176 v-28" stroke="#12203a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M462 150 l17 6 l-17 6 z" fill="#d92626"/>
+
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <text x="365" y="206" fill="#c62828">mine</text>
+    <text x="415" y="206" fill="#1f8a4c">safe</text>
+    <text x="465" y="206" fill="#c62828">mine</text>
+  </g>
+
+  <!-- logic lines -->
+  <text x="20" y="242" font-size="14" fill="#2b3c57">The three numbers only see A, B and C:</text>
+  <text x="20" y="266" font-size="15" font-weight="700" fill="#12203a">1 = A + B</text>
+  <text x="128" y="266" font-size="15" font-weight="700" fill="#12203a">2 = A + B + C</text>
+  <text x="296" y="266" font-size="15" font-weight="700" fill="#12203a">1 = B + C</text>
+  <text x="20" y="292" font-size="15" font-weight="700" fill="#1a3fa8">Only one solution: A = mine, B = safe, C = mine.</text>
+</svg>

@@ -1849,3 +1849,106 @@ p {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Quick reference box ---------- */
+
+.prose .quickref {
+  margin: 0 0 1.5em;
+  padding: 16px 18px 14px;
+  background: #eef4ff;
+  border: 1px solid #c9d8f6;
+  border-left: 5px solid var(--brand);
+  border-radius: 14px;
+}
+
+.quickref__title {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-ink);
+}
+
+.prose .quickref ul,
+.prose .quickref ol {
+  margin: 0 0 0.3em;
+}
+
+.prose .quickref > :last-child {
+  margin-bottom: 0;
+}
+
+.prose .quickref table {
+  margin: 0.5em 0 0.8em;
+  font-size: 0.9rem;
+}
+
+.prose .quickref th,
+.prose .quickref td {
+  padding: 8px 10px;
+}
+
+/* ---------- Game facts table ---------- */
+
+.prose .facts-table caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding-bottom: 6px;
+}
+
+.prose .facts-table tbody th {
+  width: 30%;
+  background: #f4f8fe;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: normal;
+}
+
+/* ---------- FAQ items ---------- */
+
+.prose .faq-item {
+  padding: 2px 0 6px;
+  border-top: 1px solid var(--line);
+}
+
+.prose .faq-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.prose .faq-item h3 {
+  margin: 1em 0 0.35em;
+}
+
+.prose .faq-item p {
+  margin-bottom: 0.4em;
+}
+
+/* ---------- Genre tag on cards ---------- */
+
+.tag--genre {
+  background: var(--accent-soft);
+  color: #6a4a08;
+}
+
+/* ---------- Category intro ---------- */
+
+.category-intro {
+  margin: 0 0 26px;
+  padding-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .prose .quickref {
+    padding: 13px 13px 11px;
+  }
+
+  .prose .facts-table tbody th {
+    width: 36%;
+  }
+}

@@ -1,0 +1,87 @@
+<svg class="diagram__svg" viewBox="0 0 660 300" role="img" aria-labelledby="dsk-title dsk-desc" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+  <title id="dsk-title">Three classic Sokoban deadlocks: corner trap, frozen wall edge and 2x2 box block</title>
+  <desc id="dsk-desc">Left: a box pushed into a corner where two walls meet can never move again. Middle: a box against a wall cannot be pushed away from the wall. Right: four boxes in a 2x2 square block each other. In every case the position is unsolvable unless every box is already on a goal.</desc>
+
+  <!-- ============ Panel 1: Corner trap ============ -->
+  <text x="80" y="34" font-size="17" font-weight="800" fill="#12203a" text-anchor="middle">Corner trap</text>
+
+  <!-- walls row0 and col0 -->
+  <g fill="#33415c">
+    <rect x="24" y="62" width="28" height="28"/><rect x="52" y="62" width="28" height="28"/><rect x="80" y="62" width="28" height="28"/><rect x="108" y="62" width="28" height="28"/>
+    <rect x="24" y="90" width="28" height="28"/><rect x="24" y="118" width="28" height="28"/><rect x="24" y="146" width="28" height="28"/>
+  </g>
+  <!-- floor -->
+  <g fill="#eef3fb" stroke="#d5deec" stroke-width="1">
+    <rect x="52" y="90" width="28" height="28"/><rect x="80" y="90" width="28" height="28"/><rect x="108" y="90" width="28" height="28"/>
+    <rect x="52" y="118" width="28" height="28"/><rect x="80" y="118" width="28" height="28"/><rect x="108" y="118" width="28" height="28"/>
+    <rect x="52" y="146" width="28" height="28"/><rect x="80" y="146" width="28" height="28"/><rect x="108" y="146" width="28" height="28"/>
+  </g>
+  <!-- box col1 row1 -->
+  <rect x="53" y="91" width="26" height="26" fill="#f5a524" stroke="#a96608" stroke-width="2"/>
+  <path d="M53 91 l26 26 M79 91 l-26 26" stroke="#a96608" stroke-width="1.5"/>
+  <path d="M50 88 l32 32 M82 88 l-32 32" stroke="#d92626" stroke-width="4" stroke-linecap="round"/>
+  <!-- player col2 row2 -->
+  <circle cx="94" cy="132" r="8" fill="#2456d8"/>
+  <path d="M87 132 l14 0" stroke="#ffffff" stroke-width="2"/>
+
+  <text x="80" y="204" font-size="13" fill="#2b3c57" text-anchor="middle">Box in the corner where</text>
+  <text x="80" y="222" font-size="13" fill="#2b3c57" text-anchor="middle">two walls meet.</text>
+  <text x="80" y="240" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">Cannot move again.</text>
+
+  <!-- ============ Panel 2: Frozen wall edge ============ -->
+  <text x="294" y="34" font-size="17" font-weight="800" fill="#12203a" text-anchor="middle">Frozen wall edge</text>
+
+  <g fill="#33415c">
+    <rect x="238" y="62" width="28" height="28"/><rect x="266" y="62" width="28" height="28"/><rect x="294" y="62" width="28" height="28"/><rect x="322" y="62" width="28" height="28"/>
+  </g>
+  <g fill="#eef3fb" stroke="#d5deec" stroke-width="1">
+    <rect x="238" y="90" width="28" height="28"/><rect x="266" y="90" width="28" height="28"/><rect x="294" y="90" width="28" height="28"/><rect x="322" y="90" width="28" height="28"/>
+    <rect x="238" y="118" width="28" height="28"/><rect x="266" y="118" width="28" height="28"/><rect x="294" y="118" width="28" height="28"/><rect x="322" y="118" width="28" height="28"/>
+    <rect x="238" y="146" width="28" height="28"/><rect x="266" y="146" width="28" height="28"/><rect x="294" y="146" width="28" height="28"/><rect x="322" y="146" width="28" height="28"/>
+  </g>
+  <!-- box col1 row1 against wall -->
+  <rect x="267" y="91" width="26" height="26" fill="#f5a524" stroke="#a96608" stroke-width="2"/>
+  <path d="M267 91 l26 26 M293 91 l-26 26" stroke="#a96608" stroke-width="1.5"/>
+  <!-- blocked vertical arrow -->
+  <path d="M280 88 v-22" stroke="#d92626" stroke-width="3" stroke-dasharray="5 4"/>
+  <path d="M274 66 l6 -8 l6 8 z" fill="#d92626"/>
+  <!-- player below -->
+  <circle cx="280" cy="160" r="8" fill="#2456d8"/>
+  <path d="M273 160 l14 0" stroke="#ffffff" stroke-width="2"/>
+
+  <text x="294" y="204" font-size="13" fill="#2b3c57" text-anchor="middle">Box pushed against a wall.</text>
+  <text x="294" y="222" font-size="13" fill="#2b3c57" text-anchor="middle">You can't stand in the wall</text>
+  <text x="294" y="240" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">to push it away from it.</text>
+
+  <!-- ============ Panel 3: 2x2 block ============ -->
+  <text x="508" y="34" font-size="17" font-weight="800" fill="#12203a" text-anchor="middle">2×2 box block</text>
+
+  <g fill="#33415c">
+    <rect x="452" y="62" width="28" height="28"/><rect x="480" y="62" width="28" height="28"/><rect x="508" y="62" width="28" height="28"/><rect x="536" y="62" width="28" height="28"/>
+    <rect x="452" y="90" width="28" height="28"/><rect x="452" y="118" width="28" height="28"/><rect x="452" y="146" width="28" height="28"/>
+  </g>
+  <g fill="#eef3fb" stroke="#d5deec" stroke-width="1">
+    <rect x="480" y="90" width="28" height="28"/><rect x="508" y="90" width="28" height="28"/><rect x="536" y="90" width="28" height="28"/>
+    <rect x="480" y="118" width="28" height="28"/><rect x="508" y="118" width="28" height="28"/><rect x="536" y="118" width="28" height="28"/>
+    <rect x="480" y="146" width="28" height="28"/><rect x="508" y="146" width="28" height="28"/><rect x="536" y="146" width="28" height="28"/>
+  </g>
+  <!-- 2x2 boxes -->
+  <g fill="#f5a524" stroke="#a96608" stroke-width="2">
+    <rect x="481" y="91" width="26" height="26"/>
+    <rect x="509" y="91" width="26" height="26"/>
+    <rect x="481" y="119" width="26" height="26"/>
+    <rect x="509" y="119" width="26" height="26"/>
+  </g>
+  <path d="M477 87 l60 60 M537 87 l-60 60" stroke="#d92626" stroke-width="4" stroke-linecap="round"/>
+  <!-- player -->
+  <circle cx="550" cy="160" r="8" fill="#2456d8"/>
+  <path d="M543 160 l14 0" stroke="#ffffff" stroke-width="2"/>
+
+  <text x="508" y="204" font-size="13" fill="#2b3c57" text-anchor="middle">Four boxes in a square.</text>
+  <text x="508" y="222" font-size="13" fill="#2b3c57" text-anchor="middle">Every push is blocked by</text>
+  <text x="508" y="240" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">another box.</text>
+
+  <!-- footer -->
+  <text x="330" y="272" font-size="14" fill="#2b3c57" text-anchor="middle">A deadlock means no push sequence can still put every box on a goal.</text>
+  <text x="330" y="292" font-size="14" font-weight="700" fill="#1a3fa8" text-anchor="middle">On a non-goal square, undo the push that made it — or restart the level.</text>
+</svg>

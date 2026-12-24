@@ -1,7 +1,8 @@
 {{- $terms := .GetTerms "categories" -}}
 {{- $catName := "" -}}
 {{- if $terms }}{{ $catName = (index $terms 0).LinkTitle }}{{ end -}}
-{{- $schema := dict
+{{- $g := .Params.game -}}
+{{- $article := dict
   "@context" "https://schema.org"
   "@type" "Article"
   "headline" .Title
@@ -15,4 +16,32 @@
   "author" (dict "@type" "Organization" "name" site.Title "url" site.BaseURL)
   "publisher" (dict "@type" "Organization" "name" site.Title "url" site.BaseURL)
 -}}
-<script type="application/ld+json">{{ jsonify $schema | safeJS }}</script>
+{{- if $g }}{{ $article = merge $article (dict "about" (dict "@type" "VideoGame" "name" $g.name "url" $g.play_url)) }}{{ end -}}
+<script type="application/ld+json">{{ jsonify $article | safeJS }}</script>
+
+{{- if $g }}
+{{- $videoGame := dict
+  "@context" "https://schema.org"
+  "@type" "VideoGame"
+  "name" $g.name
+  "description" .Description
+  "url" .Permalink
+  "gamePlatform" "Web Browser"
+  "applicationCategory" "Game"
+  "genre" $g.genre
+  "operatingSystem" "Any modern web browser"
+  "playMode" "SinglePlayer"
+  "inLanguage" "en"
+  "sameAs" $g.play_url
+-}}
+<script type="application/ld+json">{{ jsonify $videoGame | safeJS }}</script>
+{{- end }}
+
+{{- with .Params.faq }}
+{{- $questions := slice -}}
+{{- range . }}
+  {{- $questions = $questions | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) -}}
+{{- end }}
+{{- $faqPage := dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $questions -}}
+<script type="application/ld+json">{{ jsonify $faqPage | safeJS }}</script>
+{{- end }}

@@ -1,0 +1,71 @@
+<svg class="diagram__svg" viewBox="0 0 640 292" role="img" aria-labelledby="dpp-title dpp-desc" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+  <title id="dpp-title">Pipe puzzle: a completed connection compared with a hidden missed loose end</title>
+  <desc id="dpp-desc">Left, solved: pipe tiles form one continuous path from a fixed source tile to the exit tile, with every pipe end matched. Right, not solved: the same main path reaches the exit, but a branch ends in an open edge pointing into an empty cell, marked as a loose end.</desc>
+
+  <!-- ================= LEFT: SOLVED ================= -->
+  <text x="28" y="30" font-size="18" font-weight="800" fill="#12203a">SOLVED</text>
+  <text x="28" y="50" font-size="13" fill="#5d6f89">every pipe end is matched</text>
+
+  <!-- empty grid -->
+  <g fill="#eef3fb" stroke="#d5deec" stroke-width="1">
+    <rect x="28" y="74" width="46" height="46"/><rect x="74" y="74" width="46" height="46"/><rect x="120" y="74" width="46" height="46"/>
+    <rect x="28" y="120" width="46" height="46"/><rect x="74" y="120" width="46" height="46"/><rect x="120" y="120" width="46" height="46"/>
+    <rect x="28" y="166" width="46" height="46"/><rect x="74" y="166" width="46" height="46"/><rect x="120" y="166" width="46" height="46"/>
+  </g>
+  <!-- pipe tiles -->
+  <rect x="28" y="120" width="46" height="46" fill="#d8f3e0" stroke="#57a773" stroke-width="1.5"/>
+  <rect x="74" y="120" width="46" height="46" fill="#dbe7fb" stroke="#9fb7e8" stroke-width="1.5"/>
+  <rect x="74" y="74" width="46" height="46" fill="#dbe7fb" stroke="#9fb7e8" stroke-width="1.5"/>
+  <rect x="120" y="74" width="46" height="46" fill="#dbe7fb" stroke="#9fb7e8" stroke-width="1.5"/>
+  <rect x="120" y="120" width="46" height="46" fill="#fff4d9" stroke="#f5a524" stroke-width="1.5"/>
+  <!-- pipe path -->
+  <polyline points="51,143 97,143 97,97 143,97 143,143" fill="none" stroke="#2456d8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- source marker -->
+  <circle cx="51" cy="143" r="10" fill="#ffffff" stroke="#1f8a4c" stroke-width="3"/>
+  <path d="M45 143 h12" stroke="#1f8a4c" stroke-width="3" stroke-linecap="round"/>
+  <!-- exit arrow (dark navy for contrast on the yellow exit tile) -->
+  <path d="M150 143 h6" stroke="#12203a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M155 137 l7.5 6 l-7.5 6 z" fill="#12203a"/>
+  <!-- check badge: sits clear of the grid, to the right of the top row -->
+  <circle cx="190" cy="96" r="13" fill="#1f8a4c"/>
+  <path d="M183 96 l5 6 l10 -12" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="97" y="238" font-size="13" fill="#2b3c57" text-anchor="middle">Source (fixed) → pipes → exit</text>
+  <text x="97" y="258" font-size="13" fill="#2b3c57" text-anchor="middle">All pipe ends have a partner.</text>
+  <text x="97" y="278" font-size="13" font-weight="700" fill="#1f8a4c" text-anchor="middle">No loose ends, no second network.</text>
+
+  <!-- ================= RIGHT: NOT SOLVED ================= -->
+  <text x="338" y="30" font-size="18" font-weight="800" fill="#12203a">NOT SOLVED</text>
+  <text x="338" y="50" font-size="13" fill="#5d6f89">one hidden missed loose end</text>
+
+  <g fill="#eef3fb" stroke="#d5deec" stroke-width="1">
+    <rect x="338" y="74" width="46" height="46"/><rect x="384" y="74" width="46" height="46"/><rect x="430" y="74" width="46" height="46"/>
+    <rect x="338" y="120" width="46" height="46"/><rect x="384" y="120" width="46" height="46"/><rect x="430" y="120" width="46" height="46"/>
+    <rect x="384" y="166" width="46" height="46"/><rect x="430" y="166" width="46" height="46"/>
+  </g>
+  <!-- empty cell (col0,row2) dashed -->
+  <rect x="338" y="166" width="46" height="46" fill="none" stroke="#e05252" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="355" y="181" font-size="10" font-weight="700" fill="#c62828" text-anchor="middle">empty</text>
+
+  <!-- pipe tiles -->
+  <rect x="338" y="120" width="46" height="46" fill="#d8f3e0" stroke="#57a773" stroke-width="1.5"/>
+  <rect x="384" y="120" width="46" height="46" fill="#dbe7fb" stroke="#9fb7e8" stroke-width="1.5"/>
+  <rect x="384" y="74" width="46" height="46" fill="#dbe7fb" stroke="#9fb7e8" stroke-width="1.5"/>
+  <rect x="430" y="74" width="46" height="46" fill="#dbe7fb" stroke="#9fb7e8" stroke-width="1.5"/>
+  <rect x="430" y="120" width="46" height="46" fill="#fff4d9" stroke="#f5a524" stroke-width="1.5"/>
+  <rect x="384" y="166" width="46" height="46" fill="#dbe7fb" stroke="#9fb7e8" stroke-width="1.5"/>
+
+  <!-- main path -->
+  <polyline points="361,143 407,143 407,97 453,97 453,143" fill="none" stroke="#2456d8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- branch with loose end -->
+  <polyline points="407,143 407,189 384,189" fill="none" stroke="#2456d8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="384" cy="189" r="12" fill="none" stroke="#d92626" stroke-width="4"/>
+  <!-- small magnifier handle, kept inside the grid so nothing clips -->
+  <path d="M392.5 197.5 l9 9" stroke="#d92626" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="361" cy="143" r="10" fill="#ffffff" stroke="#1f8a4c" stroke-width="3"/>
+  <path d="M355 143 h12" stroke="#1f8a4c" stroke-width="3" stroke-linecap="round"/>
+
+  <text x="407" y="238" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">Loose end: the pipe points into an empty cell.</text>
+  <text x="407" y="258" font-size="13" fill="#2b3c57" text-anchor="middle">The main path reaches the exit —</text>
+  <text x="407" y="278" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">one loose end is enough to fail the check.</text>
+</svg>

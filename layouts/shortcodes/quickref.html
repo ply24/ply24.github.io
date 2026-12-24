@@ -1,0 +1,5 @@
+{{- $title := .Get "title" | default "30-second Quick Reference" -}}
+<aside class="quickref" aria-label="{{ $title }}">
+  <p class="quickref__title">{{ $title }}</p>
+  {{ .Inner | markdownify }}
+</aside>

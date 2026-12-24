@@ -1,14 +1,14 @@
+{{- $current := .Page -}}
+{{- $guides := where site.RegularPages "Section" "games" -}}
 <div class="related-grid">
-  <a class="related-card" href="{{ "/categories/category-one/" | relURL }}">
-    <span class="tag tag--sm">[Category Name]</span>
-    <strong>[Related Guide Title]</strong>
-    <span class="related-card__desc">Placeholder card for the next guide in [Category Name]. Replace it with a real guide link once that guide is written.</span>
-    <span class="related-card__more" aria-hidden="true">Browse category &rarr;</span>
+{{- range $guides.ByWeight }}
+  {{- if ne .RelPermalink $current.RelPermalink }}
+  <a class="related-card" href="{{ .RelPermalink }}">
+    {{- with .Params.genre }}<span class="tag tag--sm">{{ . }}</span>{{ end }}
+    <strong>{{ .Title }}</strong>
+    <span class="related-card__desc">{{ .Description }}</span>
+    <span class="related-card__more" aria-hidden="true">Read guide &rarr;</span>
   </a>
-  <a class="related-card" href="{{ "/categories/category-two/" | relURL }}">
-    <span class="tag tag--sm">[Sub-category]</span>
-    <strong>[Related Guide Title]</strong>
-    <span class="related-card__desc">Placeholder card for the next guide in [Sub-category]. Replace it with a real guide link once that guide is written.</span>
-    <span class="related-card__more" aria-hidden="true">Browse category &rarr;</span>
-  </a>
+  {{- end }}
+{{- end }}
 </div>

@@ -3,10 +3,13 @@
   <div class="guide-card__art" aria-hidden="true">{{ partial "svg/guide-thumb.html" . }}</div>
   <div class="guide-card__body">
     <div class="guide-card__meta">
+      {{- with $p.Params.genre }}
+      <span class="tag tag--sm tag--genre">{{ . }}</span>
+      {{- end }}
       {{- range $p.GetTerms "categories" }}
       <a class="tag tag--sm" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
       {{- end }}
-      <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time>
+      <time datetime="{{ $p.Lastmod.Format "2006-01-02" }}">Updated {{ $p.Lastmod.Format "Jan 2, 2006" }}</time>
     </div>
     <h3 class="guide-card__title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
     <p class="guide-card__desc">{{ $p.Description }}</p>

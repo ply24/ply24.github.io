@@ -13,15 +13,13 @@ Ply24 publishes original written guides for browser mini-games. You may read, li
 
 You may not copy whole guides, republish them as your own, scrape the site to build another website, or use our content to train or fuel a competing product without written permission.
 
-## Accuracy and placeholders
+## Accuracy
 
-Our guides are provided for general information. Browser games change: controls, levels, and features can be updated or removed by their developers at any time. We work to keep guides accurate, but we cannot guarantee that every detail matches the current version of a game. When in doubt, the developer's official page is the authority.
-
-Text shown in square brackets — such as `[Category Name]`, `[Game Name]`, or `[Confirm]` — marks placeholder content that has not yet been verified or replaced. Do not rely on bracketed text as a factual statement about a game.
+Our guides are provided for general information. Browser games change: controls, levels, and features can be updated or removed by their developers at any time. We work to keep guides accurate, date every guide with the version we checked, and correct or remove claims that no longer match. When in doubt, the developer's official page is the authority.
 
 ## External links and games
 
-Ply24 does not host game files and does not operate the games it writes about. Links labelled "Play on Official Site" or similar take you to third-party websites run by developers or game distributors. Your use of those sites and games is governed by their own terms and privacy policies. We are not responsible for their content, availability, or practices.
+Ply24 does not host game files and does not operate the games it writes about. Links labelled "Play" or similar take you to third-party websites run by developers or game distributors. Your use of those sites and games is governed by their own terms and privacy policies. We are not responsible for their content, availability, or practices.
 
 ## No cheats or unauthorized modifications
 
@@ -49,4 +47,4 @@ We may update these terms as the site grows. Changes take effect when posted on 
 
 ## Contact
 
-Questions about these terms can be sent to **[contact@ply24.github.io]** (placeholder address — replace before launch) or through our [Contact page](/contact/).
+Questions about these terms can be sent through our [Contact page](/contact/) or by opening an issue on our [GitHub repository](https://github.com/ply24/ply24.github.io/issues).

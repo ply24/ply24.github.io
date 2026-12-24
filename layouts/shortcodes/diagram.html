@@ -1,0 +1,8 @@
+{{- $name := .Get "name" -}}
+{{- $caption := .Get "caption" -}}
+<figure class="diagram">
+  {{ partial (printf "svg/diagrams/%s.html" $name) . }}
+  {{- with $caption }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>

@@ -16,7 +16,7 @@
   <div class="prose page-intro">{{ . }}</div>
   {{- end }}
   <div class="guide-list">
-    {{ range .Pages.ByDate.Reverse }}
+    {{ range .Pages.ByWeight }}
       {{ partial "guide-card.html" (dict "page" .) }}
     {{ end }}
   </div>
