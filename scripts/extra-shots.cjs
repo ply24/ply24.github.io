@@ -9,7 +9,7 @@ const { chromium } = require("playwright");
 const ROOT = path.resolve(__dirname, "..");
 const OUT = process.argv[2] || path.join(ROOT, "review", "extra");
 const PUBLIC_DIR = path.join(ROOT, "public");
-const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".svg": "image/svg+xml", ".xml": "application/xml", ".txt": "text/plain" };
+const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".svg": "image/svg+xml", ".webp": "image/webp", ".xml": "application/xml", ".txt": "text/plain" };
 
 const server = http.createServer((req, res) => {
   let p = path.join(PUBLIC_DIR, decodeURIComponent(new URL(req.url, "http://x").pathname));

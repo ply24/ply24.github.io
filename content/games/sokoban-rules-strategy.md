@@ -6,6 +6,7 @@ lastmod: 2026-12-24
 weight: 3
 categories: ["grid-logic-puzzles"]
 genre: "Box-pushing"
+image: "/images/games/sokobang.webp"
 faq:
   - q: "Why is my box stuck in a corner? Can I pull it out?"
     a: "No. In Sokoban you can push boxes but never pull them. A box in a corner touches two walls, so there is no square to stand on to push it out. If it is not on a goal, the level can no longer be completed. Undo to before the push, or restart."

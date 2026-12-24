@@ -351,11 +351,41 @@ for token, label in forbidden.items():
             found.append(str(f.relative_to(PUBLIC)))
     check(not found, f"Zero occurrences in local build: {label}", ", ".join(found[:5]))
 
-img_tags = []
+img_tags: list[tuple[str, str]] = []
 for f in html_files:
     body = strip_comments(f.read_text(encoding="utf-8", errors="replace"))
-    img_tags.extend(re.findall(r"<img\b[^>]*>", body))
-check(not img_tags, "Zero <img> tags (all visuals are hand-drawn inline SVG)", f"{len(img_tags)} img tags")
+    for tag in re.findall(r"<img\b[^>]*>", body):
+        img_tags.append((str(f.relative_to(PUBLIC)), tag))
+external_imgs = [(rel, t) for rel, t in img_tags if re.search(r'src="(?:https?:)?//', t)]
+check(not external_imgs, "Zero external/hotlinked <img> tags (all covers are local WebP)",
+      ", ".join(f"{r}: {t[:80]}" for r, t in external_imgs[:4]) or f"{len(img_tags)} local img tags")
+missing_imgs: list[str] = []
+bad_imgs: list[str] = []
+for rel, tag in img_tags:
+    m = re.search(r'src="([^"]+)"', tag)
+    src = m.group(1) if m else ""
+    if not src.startswith("/") or ".." in src:
+        bad_imgs.append(f"{rel}:{src}")
+        continue
+    if not (PUBLIC / src.lstrip("/")).is_file():
+        missing_imgs.append(f"{rel} -> {src}")
+    if not re.search(r'alt="[^"]*"', tag) or "width=" not in tag or "height=" not in tag:
+        bad_imgs.append(f"{rel}:{src} (missing alt/width/height)")
+check(not missing_imgs, "Every <img> source resolves to a built local file",
+      ", ".join(missing_imgs[:6]) or f"{len(img_tags)} img tags checked")
+check(not bad_imgs, "Every <img> uses a root-local src with alt + width/height",
+      ", ".join(bad_imgs[:4]) or "ok")
+covers = ["/images/games/hexapipes.webp", "/images/games/sokobang.webp", "/images/games/kaboom.webp"]
+missing_covers = [c for c in covers if not (PUBLIC / c.lstrip("/")).is_file()]
+check(not missing_covers, "3 real gameplay WebP covers exist under /images/games/",
+      ", ".join(missing_covers) or "hexapipes.webp, sokobang.webp, kaboom.webp")
+home_covers = re.findall(r'class="game-card__img" src="([^"]+)"', home_html)
+check(home_covers == covers, "Homepage Featured Games cards use the 3 local gameplay covers",
+      ", ".join(home_covers))
+guide_covers = re.findall(r'class="guide-card__cover" src="([^"]+)"', read("games/index.html"))
+check(len(guide_covers) == 3 and all(c in covers for c in guide_covers),
+      "Guide cards reuse the 3 real gameplay covers (Google guide keeps its inline SVG)",
+      ", ".join(guide_covers))
 
 first_guide_html = read(f"games/{next(iter(GUIDES))}/index.html")
 style_m = re.search(r"<style>(.*?)</style>", first_guide_html, re.S)

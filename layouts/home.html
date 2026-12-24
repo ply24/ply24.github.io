@@ -6,8 +6,8 @@
       <h1>Clear, original guides for <span class="hl">puzzle</span> browser games</h1>
       <p class="hero__lead">Ply24 answers the questions players actually search: why the board says that, how the controls work on a phone, and the pattern or rule that ends the frustration — in short guides you can finish before the game finishes loading.</p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="{{ "/games/" | relURL }}">Read the guides <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn btn--ghost" href="{{ "/categories/" | relURL }}">Browse categories</a>
+        <a class="btn btn--primary btn--lg" href="{{ "/games/" | relURL }}">Read the guides <span aria-hidden="true">&rarr;</span></a>
+        <a class="hero__link" href="{{ "/categories/" | relURL }}">Browse categories <span aria-hidden="true">&rarr;</span></a>
       </div>
       <ul class="hero__facts">
         <li>No downloads</li>
@@ -30,13 +30,13 @@
     {{- $featured = $featured | append (dict "page" . "meta" $g) -}}
   {{- end -}}
 {{- end -}}
-{{ "<!-- HOMEPAGE FEATURED GAMES: nothing below renders while data/featured_games.toml has no games — the homepage stays clean and complete without unfinished blocks. To add a game: add one inline-table entry to `games` in data/featured_games.toml with title, tagline, genre, license, play_url and guide (the guide path, e.g. /games/pipe-puzzle-guide/; if omitted it falls back to /games/<slug>-guide/). Each card then renders automatically with a Play link to the game's own page (new tab, rel=noopener) and a Read guide link to its Ply24 guide (zero JS, no iframes on the homepage). -->" | safeHTML }}
+{{ "<!-- HOMEPAGE FEATURED GAMES: nothing below renders while data/featured_games.toml has no games — the homepage stays clean and complete without unfinished blocks. To add a game: add one inline-table entry to `games` in data/featured_games.toml with title, tagline, genre, license, play_url, guide (the guide path, e.g. /games/pipe-puzzle-guide/; if omitted it falls back to /games/<slug>-guide/), image (a local 16:9 WebP gameplay cover under /images/games/) and image_alt. Each card then renders automatically with a real gameplay cover, a Play link to the game's own page (new tab, rel=noopener) and a Read guide link to its Ply24 guide (zero JS, no iframes on the homepage). -->" | safeHTML }}
 {{- with $featured -}}
 <section class="section section--featured" id="featured-games" aria-labelledby="featured-heading">
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Featured games</p>
+        <p class="eyebrow eyebrow--light">Featured games</p>
         <h2 id="featured-heading">Play these right now</h2>
         <p>Free open-source browser games we checked ourselves. Press Play to open the game on its own page, or read the Ply24 guide first.</p>
       </div>
@@ -47,16 +47,26 @@
         {{- $p := .page -}}
         {{- $m := .meta -}}
         <article class="game-card">
-          <span class="game-card__eyebrow">{{ $m.genre | default ($m.provider | default "Browser game") }}{{ with $m.license }} <span class="game-card__license">· {{ . }}</span>{{ end }}</span>
-          <strong class="game-card__title">{{ $m.title | default $p.Title }}</strong>
-          {{- with ($m.tagline | default $m.blurb) }}
-          <span class="game-card__blurb">{{ . }}</span>
+          {{- with $m.image }}
+          <div class="game-card__media">
+            <img class="game-card__img" src="{{ . | relURL }}" alt="{{ $m.image_alt | default (printf "%s gameplay screenshot" ($m.title | default $p.Title)) }}" width="800" height="450" decoding="async">
+            <span class="game-card__badge">{{ $m.genre | default ($m.provider | default "Browser game") }}{{ with $m.license }} <span class="game-card__license">&middot; {{ . }}</span>{{ end }}</span>
+          </div>
           {{- end }}
-          <div class="game-card__actions">
-            {{- with $m.play_url }}
-            <a class="btn btn--primary btn--sm" href="{{ . }}" target="_blank" rel="noopener">Play <span aria-hidden="true">&rarr;</span></a>
+          <div class="game-card__body">
+            {{- if not $m.image }}
+            <span class="game-card__eyebrow">{{ $m.genre | default ($m.provider | default "Browser game") }}{{ with $m.license }} <span class="game-card__license">&middot; {{ . }}</span>{{ end }}</span>
             {{- end }}
-            <a class="btn btn--ghost btn--sm" href="{{ $p.RelPermalink }}">Read guide <span aria-hidden="true">&rarr;</span></a>
+            <h3 class="game-card__title">{{ $m.title | default $p.Title }}</h3>
+            {{- with ($m.tagline | default $m.blurb) }}
+            <p class="game-card__blurb">{{ . }}</p>
+            {{- end }}
+            <div class="game-card__actions">
+              {{- with $m.play_url }}
+              <a class="btn btn--primary btn--sm" href="{{ . }}" target="_blank" rel="noopener">Play <span aria-hidden="true">&rarr;</span></a>
+              {{- end }}
+              <a class="game-card__guide-link" href="{{ $p.RelPermalink }}">Read guide <span aria-hidden="true">&rarr;</span></a>
+            </div>
           </div>
         </article>
       {{- end -}}
@@ -102,10 +112,11 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="why-heading">
+<section class="section section--why" aria-labelledby="why-heading">
   <div class="container">
     <div class="section-head section-head--center">
       <div>
+        <p class="eyebrow">How these guides are built</p>
         <h2 id="why-heading">What every Ply24 guide includes</h2>
         <p>Same structure, every time — so you can jump straight to the part you need.</p>
       </div>

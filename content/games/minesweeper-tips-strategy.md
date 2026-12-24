@@ -6,6 +6,7 @@ lastmod: 2026-12-24
 weight: 1
 categories: ["minesweeper-deduction"]
 genre: "Deduction"
+image: "/images/games/kaboom.webp"
 faq:
   - q: "Why is this Minesweeper board a 50/50?"
     a: "When two or more mine layouts fit every number equally, no logic separates them. Count the remaining mines first: if both layouts need the same number, it is a real guess; if one needs fewer, the counter points to the other. Re-check the edges and flags first."

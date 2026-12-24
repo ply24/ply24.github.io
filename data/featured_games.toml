@@ -2,22 +2,26 @@
 #
 # The block stays hidden while `games` is empty. Add real games here and the
 # homepage section renders automatically as static cards: each card shows the
-# game name, genre, licence and tagline, with an external "Play" link to the
-# game's own page and an internal "Read guide" link to its Ply24 guide.
+# game's real gameplay cover (local WebP screenshot), name, genre, licence and
+# tagline, with an external "Play" link to the game's own page and an internal
+# "Read guide" link to its Ply24 guide.
 #
 # Fields per entry (inline table):
-#   title    — display name of the game
-#   tagline  — one short sentence about the game
-#   genre    — short genre label shown on the card
-#   license  — licence label shown on the card (e.g. MIT, AGPL-3.0+)
-#   play_url — external URL where the game runs (opened in a new tab)
-#   guide    — internal path of the matching Ply24 guide, e.g. /games/pipe-puzzle-guide/
-#              (falls back to /games/<slug>-guide/ when omitted)
+#   title     — display name of the game
+#   tagline   — one short sentence about the game
+#   genre     — short genre label shown on the card badge
+#   license   — licence label shown on the card badge (e.g. MIT, AGPL-3.0+)
+#   play_url  — external URL where the game runs (opened in a new tab)
+#   guide     — internal path of the matching Ply24 guide, e.g. /games/pipe-puzzle-guide/
+#               (falls back to /games/<slug>-guide/ when omitted)
+#   image     — local gameplay cover screenshot, 16:9 WebP under /images/games/
+#               (captured from the live game page — never an external hotlink)
+#   image_alt — short description of what the gameplay screenshot shows
 #
 # No iframes, no scripts: the game itself runs on its own official page.
 
 games = [
-  { title = "Hexapipes", tagline = "Hexagonal pipe-rotation puzzle with daily boards. Connect every pipe with no loops.", genre = "Pipe-connection", license = "MIT", play_url = "https://hexapipes.vercel.app/hexagonal/5", guide = "/games/pipe-puzzle-guide/" },
-  { title = "Sokobang", tagline = "Classic box-pushing puzzles (Microban & Sasquatch sets) with big touch controls.", genre = "Box-pushing", license = "AGPL-3.0+", play_url = "https://sokobang.obfusk.dev/", guide = "/games/sokoban-rules-strategy/" },
-  { title = "Kaboom", tagline = "Fair Minesweeper variant with optional no-guess boards, undo, and hints.", genre = "Deduction", license = "MIT", play_url = "https://pwmarcz.pl/kaboom", guide = "/games/minesweeper-tips-strategy/" },
+  { title = "Hexapipes", tagline = "Hexagonal pipe-rotation puzzle with daily boards. Connect every pipe with no loops.", genre = "Pipe-connection", license = "MIT", play_url = "https://hexapipes.vercel.app/hexagonal/5", guide = "/games/pipe-puzzle-guide/", image = "/images/games/hexapipes.webp", image_alt = "Hexapipes gameplay: a 5x5 hexagonal board with connected pipes highlighted in pastel colours." },
+  { title = "Sokobang", tagline = "Classic box-pushing puzzles (Microban & Sasquatch sets) with big touch controls.", genre = "Box-pushing", license = "AGPL-3.0+", play_url = "https://sokobang.obfusk.dev/", guide = "/games/sokoban-rules-strategy/", image = "/images/games/sokobang.webp", image_alt = "Sokobang gameplay: a Sokoban level with red gems, green goals, stone walls and the keeper." },
+  { title = "Kaboom", tagline = "Fair Minesweeper variant with optional no-guess boards, undo, and hints.", genre = "Deduction", license = "MIT", play_url = "https://pwmarcz.pl/kaboom", guide = "/games/minesweeper-tips-strategy/", image = "/images/games/kaboom.webp", image_alt = "Kaboom gameplay: a Minesweeper board with revealed numbers and red flags." },
 ]

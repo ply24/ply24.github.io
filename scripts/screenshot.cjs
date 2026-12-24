@@ -26,6 +26,7 @@ const MIME = {
   ".xml": "application/xml; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".ico": "image/x-icon",
   ".json": "application/json",
 };
@@ -98,10 +99,19 @@ async function capture(browser, baseUrl, opts) {
 }
 
 async function captureElement(browser, baseUrl, job) {
-  const { route, selector, out, width = 1120 } = job;
-  const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 2, locale: "en-US" });
+  const { route, selector, out, width = 1120, height = 900, mobile = false, scale = 2 } = job;
+  const context = await browser.newContext({
+    viewport: { width, height },
+    deviceScaleFactor: scale,
+    isMobile: mobile,
+    hasTouch: mobile,
+    locale: "en-US",
+  });
   const page = await context.newPage();
   await page.goto(baseUrl + route, { waitUntil: "networkidle" });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  // Avoid the sticky header painting over tall element crops when Playwright scrolls them into view.
+  await page.addStyleTag({ content: ".site-header{position:static !important}" });
   const el = await page.$(selector);
   if (!el) {
     await context.close();
@@ -134,6 +144,8 @@ async function captureElement(browser, baseUrl, job) {
     { route: "/categories/grid-logic-puzzles/", width: 1440, height: 900, mobile: false, out: path.join(REVIEW_DIR, "category-grid-logic-desktop-1440.png") },
   ];
   const crops = [
+    { route: "/", selector: "#featured-games", out: path.join(REVIEW_DIR, "home-featured-desktop-1440.png"), width: 1440, height: 900, mobile: false, scale: 1 },
+    { route: "/", selector: "#featured-games", out: path.join(REVIEW_DIR, "home-featured-mobile-390.png"), width: 390, height: 844, mobile: true, scale: 1 },
     { route: "/games/minesweeper-tips-strategy/", selector: ".prose .quickref", out: path.join(REVIEW_DIR, "minesweeper-tips-quickref-1440.png") },
     { route: "/games/minesweeper-tips-strategy/", selector: "figure.diagram", out: path.join(REVIEW_DIR, "minesweeper-tips-diagram-1440.png") },
     { route: "/games/minesweeper-tips-strategy/", selector: "figure.diagram:nth-of-type(2)", out: path.join(REVIEW_DIR, "minesweeper-tips-wrong-flag-1440.png") },

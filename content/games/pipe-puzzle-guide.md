@@ -6,6 +6,7 @@ lastmod: 2026-12-24
 weight: 4
 categories: ["grid-logic-puzzles"]
 genre: "Pipe-connection"
+image: "/images/games/hexapipes.webp"
 faq:
   - q: "I connected all the pipes but nothing happened — why?"
     a: "Check four things: a loose end pointing into a wall or empty tile, especially on a branch; a second network not joined to the source; a closed loop if the rules forbid loops; and, in Pipe Mania-style versions, whether the path reaches the exit arrow. Connected pipes that miss the exit are not solved."
