@@ -91,6 +91,34 @@ for name in ("sitemap.xml", "robots.txt", "ads.txt", "favicon.svg"):
 ads_size = (PUBLIC / "ads.txt").stat().st_size if (PUBLIC / "ads.txt").is_file() else -1
 check(ads_size == 0, "ads.txt is empty (0 bytes)", f"size={ads_size}")
 
+# Search-engine verification files (copied verbatim from static/)
+gsc_file = PUBLIC / "googleb403ab28aa8c2b3e.html"
+check(
+    gsc_file.is_file()
+    and gsc_file.read_text(encoding="utf-8") == "google-site-verification: googleb403ab28aa8c2b3e.html",
+    "GSC verification file present with exact body",
+    gsc_file.read_text(encoding="utf-8") if gsc_file.is_file() else "missing",
+)
+bing_file = PUBLIC / "BingSiteAuth.xml"
+bing_ok = False
+if bing_file.is_file():
+    bing_src = (ROOT / "static/BingSiteAuth.xml").read_bytes()
+    bing_ok = (
+        bing_file.read_bytes() == bing_src
+        and b"<user>C700C425CF72489967E11AE748672D10</user>" in bing_src
+    )
+check(bing_ok, "BingSiteAuth.xml present verbatim with exact user token")
+
+home_html = read("index.html")
+check(
+    '<meta name="google-site-verification" content="JT3ISTNukWC_801HFaZNogREIs-HomT9Vz-UDf4xB4s" />' in home_html,
+    "Home has google-site-verification meta tag",
+)
+check(
+    '<meta name="msvalidate.01" content="C700C425CF72489967E11AE748672D10" />' in home_html,
+    "Home has msvalidate.01 meta tag",
+)
+
 # ---------- 1b. Category pages and static pages ----------
 
 for idx, (slug, title) in enumerate((("category-one", "[Category Name]"), ("category-two", "[Sub-category]")), start=1):
@@ -312,9 +340,13 @@ check(all(v > 0 for v in inv.values()), "Placeholder tokens present in built out
 
 toml = (ROOT / "hugo.toml").read_text(encoding="utf-8")
 check("enableAds = false" in toml, "hugo.toml: enableAds = false")
-check('gaMeasurementId = ""' in toml, 'hugo.toml: gaMeasurementId = ""')
+check('gaMeasurementId = "G-YLS0FQE07X"' in toml, 'hugo.toml: gaMeasurementId = "G-YLS0FQE07X"')
 head = (ROOT / "layouts/partials/head.html").read_text(encoding="utf-8")
 check("noga" in head and "hugo.IsProduction" in head and "sessionStorage" in head, "noga=1 guard implemented in head partial (conditional)")
+check(
+    'os.Getenv "HUGO_ENVIRONMENT"' in head and "!window.__noGa" in head and "G-YLS0FQE07X" not in (PUBLIC / "index.html").read_text(encoding="utf-8"),
+    "GA4 loader is production-gated and absent from the local build",
+)
 
 # ---------- report ----------
 

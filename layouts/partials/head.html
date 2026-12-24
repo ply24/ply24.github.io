@@ -8,6 +8,8 @@
 <link rel="canonical" href="{{ .Permalink }}">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1a3fa8">
+<meta name="google-site-verification" content="JT3ISTNukWC_801HFaZNogREIs-HomT9Vz-UDf4xB4s" />
+<meta name="msvalidate.01" content="C700C425CF72489967E11AE748672D10" />
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 
 <!-- Open Graph -->
@@ -37,14 +39,18 @@
 {{- end }}
 
 {{- /*
-  ?noga=1 guard.
-  Emitted ONLY in production builds AND only when ads or analytics have been
-  switched on in hugo.toml. Local builds and the current default config
-  (enableAds = false, gaMeasurementId = "") output zero JavaScript.
+  ?noga=1 guard + analytics loader.
+  Emitted ONLY in production deploys: Hugo's production environment AND the
+  explicit HUGO_ENVIRONMENT=production variable set by the GitHub Actions
+  deploy workflow. Plain local builds (`hugo`, which also defaults to the
+  production environment in Hugo 0.173) and `hugo -e development` therefore
+  output zero JavaScript; GA4 is only wired in when gaMeasurementId is set,
+  and ad scripts stay out while enableAds = false.
 */ -}}
 {{- $adsOn := site.Params.enableAds | default false -}}
 {{- $gaId := site.Params.gaMeasurementId | default "" -}}
-{{- if and hugo.IsProduction (or $adsOn (ne $gaId "")) }}
+{{- $prodEnv := eq (os.Getenv "HUGO_ENVIRONMENT") "production" -}}
+{{- if and hugo.IsProduction $prodEnv (or $adsOn (ne $gaId "")) }}
 <script>
 (function () {
   try {
@@ -53,7 +59,20 @@
     if (q.get("noga") === "0") sessionStorage.removeItem("noga");
     if (sessionStorage.getItem("noga") === "1") { window.__noGa = true; return; }
     window.__noGa = false;
-    /* When ads or analytics are enabled, load their scripts here
+{{- if ne $gaId "" }}
+    /* GA4 (gtag.js) — loaded only in production builds and never when ?noga=1. */
+    if (!window.__noGa) {
+      var gas = document.createElement("script");
+      gas.async = true;
+      gas.src = "https://www.googletagmanager.com/gtag/js?id={{ $gaId }}";
+      document.head.appendChild(gas);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", "{{ $gaId }}");
+    }
+{{- end }}
+    /* When ads are enabled, load ad scripts here
        (guarded by window.__noGa). Keep ad code in one place. */
   } catch (e) {}
 })();
