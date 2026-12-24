@@ -1,0 +1,37 @@
+baseURL = "https://ply24.github.io/"
+locale = "en"
+defaultContentLanguage = "en"
+title = "Ply24"
+enableRobotsTXT = true
+
+# Only "categories" is used. Defining taxonomies here replaces Hugo's
+# default category + tag pair, so no empty /tags/ page is generated.
+[taxonomies]
+  category = "categories"
+
+[params]
+  tagline = "Browser mini-game guides"
+  description = "Ply24 publishes clear, original guides for [Category Name] browser mini-games — controls, how to play, stage tips, and answers, without downloads or clutter."
+  # Ads and analytics are OFF until the site owner turns them on.
+  # Local builds therefore contain zero ad scripts and zero analytics.
+  enableAds = false
+  gaMeasurementId = ""
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 2
+    ordered = false
+
+[sitemap]
+  changeFreq = "weekly"
+  priority = 0.5
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+  page = ["HTML"]

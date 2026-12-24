@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- $crumbs := slice
+  (dict "name" "Home" "url" site.Home.RelPermalink)
+  (dict "name" "Categories" "url" ("/categories/" | relURL))
+  (dict "name" .Title "url" .RelPermalink) -}}
+<div class="container">
+  {{ partial "breadcrumbs.html" (dict "items" $crumbs) }}
+  <header class="page-header page-header--list">
+    <p class="eyebrow">Category</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="lead">{{ . }}</p>
+    {{- end }}
+    <p class="meta">{{ len .Pages }} guide{{ if ne (len .Pages) 1 }}s{{ end }} in this category</p>
+  </header>
+  {{- if .Pages }}
+  <div class="guide-list">
+    {{ range .Pages.ByDate.Reverse }}
+      {{ partial "guide-card.html" (dict "page" .) }}
+    {{ end }}
+  </div>
+  {{- else }}
+  <p class="empty-note">No guides are listed in this category yet. [Placeholder — add the first guide here.]</p>
+  {{- end }}
+  {{- with .Content }}
+  <div class="prose">{{ . }}</div>
+  {{- end }}
+</div>
+{{ end }}

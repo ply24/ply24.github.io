@@ -1,0 +1,19 @@
+{{- $items := .items -}}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    {{- range $i, $it := $items }}
+    <li>
+      {{- if lt (add $i 1) (len $items) }}
+      <a href="{{ $it.url | relURL }}">{{ $it.name }}</a>
+      {{- else }}
+      <span aria-current="page">{{ $it.name }}</span>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ol>
+</nav>
+{{- $list := slice -}}
+{{- range $i, $it := $items -}}
+  {{- $list = $list | append (dict "@type" "ListItem" "position" (add $i 1) "name" $it.name "item" ($it.url | absURL)) -}}
+{{- end -}}
+<script type="application/ld+json">{{ jsonify (dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $list) | safeJS }}</script>

@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{- $crumbs := slice
+  (dict "name" "Home" "url" site.Home.RelPermalink)
+  (dict "name" "Categories" "url" .RelPermalink) -}}
+<div class="container">
+  {{ partial "breadcrumbs.html" (dict "items" $crumbs) }}
+  <header class="page-header page-header--list">
+    <p class="eyebrow">Browse</p>
+    <h1>Categories</h1>
+    <p class="lead">Every Ply24 guide is grouped into a category. Pick a category to see all of its guides.</p>
+  </header>
+  <div class="cat-grid">
+    {{ range $i, $p := .Pages }}
+      {{ partial "cat-card.html" (dict "page" $p "index" $i) }}
+    {{ end }}
+  </div>
+</div>
+{{ end }}

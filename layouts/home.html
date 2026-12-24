@@ -1,0 +1,116 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow">Browser mini-game guides</p>
+      <h1>Clear, original guides for <span class="hl">[Category Name]</span> games</h1>
+      <p class="hero__lead">Ply24 explains controls, first-round strategy, and the small mistakes that cost you runs — in short guides you can finish before the game finishes loading.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{{ "/games/sample-game-guide/" | relURL }}">Read the sample guide <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--ghost" href="{{ "/categories/" | relURL }}">Browse categories</a>
+      </div>
+      <ul class="hero__facts">
+        <li>No downloads</li>
+        <li>Mobile-first</li>
+        <li>Hand-written guides</li>
+      </ul>
+    </div>
+    <div class="hero__art">
+      {{ partial "svg/hero.html" . }}
+    </div>
+  </div>
+</section>
+
+{{- $featured := slice -}}
+{{- range hugo.Data.featured_games.games | default slice -}}
+  {{- $g := . -}}
+  {{- with site.GetPage (printf "/games/%s-guide/" $g.slug) -}}
+    {{- $featured = $featured | append (dict "page" . "meta" $g) -}}
+  {{- end -}}
+{{- end -}}
+{{ "<!-- HOMEPAGE FEATURED GAMES (hidden slot): nothing below renders while data/featured_games.toml has no games — the homepage stays clean and complete without placeholder blocks. To turn this section on after GameDistribution approval: add one inline-table entry to `games` in data/featured_games.toml with title, slug (without the -guide suffix), provider and blurb, and publish its guide at /games/<slug>-guide/. Each card then renders automatically as a static link to /games/<slug>-guide/ (zero JS, no iframes on the homepage). -->" | safeHTML }}
+{{- with $featured -}}
+<section class="section section--featured" id="featured-games" aria-labelledby="featured-heading">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Featured games</p>
+        <h2 id="featured-heading">Play these right now</h2>
+        <p>Hand-picked browser games from approved partners. Each card opens the Ply24 guide — the game itself runs on the partner's official page.</p>
+      </div>
+      <a class="section-head__link" href="{{ "/games/" | relURL }}">All guides <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="game-grid">
+      {{- range . -}}
+        {{- $p := .page -}}
+        {{- $m := .meta -}}
+        <a class="game-card" href="{{ $p.RelPermalink }}">
+          <span class="game-card__eyebrow">{{ $m.provider | default "Browser game" }}</span>
+          <strong class="game-card__title">{{ $m.title | default $p.Title }}</strong>
+          {{- with $m.blurb }}
+          <span class="game-card__blurb">{{ . }}</span>
+          {{- end }}
+          <span class="game-card__more">Read the guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      {{- end -}}
+    </div>
+  </div>
+</section>
+{{- end -}}
+
+<section class="section" aria-labelledby="cats-heading">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 id="cats-heading">Browse by category</h2>
+        <p>Two placeholder categories are ready. Swap the names when the final game list is confirmed.</p>
+      </div>
+      <a class="section-head__link" href="{{ "/categories/" | relURL }}">All categories <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="cat-grid">
+      {{ with site.GetPage "/categories" }}
+        {{ range $i, $p := .Pages }}
+          {{ partial "cat-card.html" (dict "page" $p "index" $i) }}
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="latest-heading">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 id="latest-heading">Latest guides</h2>
+        <p>Fresh walkthroughs, written and updated in house. Every guide follows the same seven-part layout.</p>
+      </div>
+      <a class="section-head__link" href="{{ "/games/" | relURL }}">All guides <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="guide-list">
+      {{ $guides := where site.RegularPages "Section" "games" }}
+      {{ range $guides.ByDate.Reverse }}
+        {{ partial "guide-card.html" (dict "page" .) }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <div>
+        <h2 id="why-heading">What every Ply24 guide includes</h2>
+        <p>Same structure, every time — so you can jump straight to the part you need.</p>
+      </div>
+    </div>
+    <ol class="feature-grid">
+      <li class="feature"><span class="feature__num">01</span><h3>Game intro</h3><p>What the game is, who made it, and what a round looks like.</p></li>
+      <li class="feature"><span class="feature__num">02</span><h3>Controls</h3><p>A clean table plus a hand-drawn key map, desktop and mobile.</p></li>
+      <li class="feature"><span class="feature__num">03</span><h3>How to play</h3><p>Numbered steps that take you from first load to a clean run.</p></li>
+      <li class="feature"><span class="feature__num">04</span><h3>Stage tips</h3><p>Small adjustments that make later stages feel much easier.</p></li>
+      <li class="feature"><span class="feature__num">05</span><h3>Common mistakes</h3><p>The habits that trip up new players, and how to drop them.</p></li>
+      <li class="feature"><span class="feature__num">06</span><h3>FAQ</h3><p>Short answers to the questions people ask before they start.</p></li>
+    </ol>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,13 @@
+{{- $type := .type | default "inarticle" -}}
+{{- $adsOn := and site.Params.enableAds hugo.IsProduction -}}
+{{- if $adsOn }}
+<aside class="ad-slot ad-slot--{{ $type }}" data-ad-slot="{{ $type }}" aria-label="Advertisement">
+  <div class="ad-slot__inner" data-ad-placement="{{ $type }}">
+    {{ "<!-- Reserved ad container: insert the approved ad network code here when ads go live. -->" | safeHTML }}
+  </div>
+</aside>
+{{- else }}
+<aside class="ad-slot ad-slot--{{ $type }}" data-ad-slot="{{ $type }}" data-ad-state="reserved" hidden aria-hidden="true">
+  {{ "<!-- Reserved ad slot, hidden while enableAds = false. No ad script is loaded. Minimum heights once enabled: mobile (<768px) 288px; desktop in-article 280px; desktop sidebar 600px. -->" | safeHTML }}
+</aside>
+{{- end }}

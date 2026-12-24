@@ -1,0 +1,19 @@
+# Featured Games — homepage "Featured Games" block.
+#
+# The block stays hidden while `games` is empty. Add real games here after
+# GameDistribution approval, and the homepage section renders automatically
+# as static cards linking to each game's guide at /games/<slug>-guide/.
+#
+# Fields per entry (inline table):
+#   title    — display name of the game
+#   slug     — guide slug WITHOUT the "-guide" suffix
+#              (slug = "tile-match" -> links to /games/tile-match-guide/)
+#   provider — short source label shown on the card, e.g. "GameDistribution"
+#   blurb    — one short sentence about the game
+#
+# Example (uncomment and replace):
+# games = [
+#   { title = "Tile Match", slug = "tile-match", provider = "GameDistribution", blurb = "Clear the board by matching triples before the tray fills up." },
+# ]
+
+games = []

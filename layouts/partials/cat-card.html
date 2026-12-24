@@ -1,0 +1,14 @@
+{{- $p := .page -}}
+{{- $i := .index -}}
+<article class="cat-card">
+  <div class="cat-card__top">
+    <span class="cat-card__icon" aria-hidden="true">{{ partial "svg/cat-icon.html" (dict "index" $i) }}</span>
+    <span class="cat-card__num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+  </div>
+  <h3 class="cat-card__title"><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h3>
+  <p class="cat-card__desc">{{ $p.Description | default "Placeholder category description." }}</p>
+  <div class="cat-card__foot">
+    <span class="cat-card__count">{{ len $p.Pages }} guide{{ if ne (len $p.Pages) 1 }}s{{ end }}</span>
+    <span class="cat-card__more" aria-hidden="true">View guides &rarr;</span>
+  </div>
+</article>

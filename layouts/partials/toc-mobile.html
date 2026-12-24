@@ -1,0 +1,11 @@
+{{- if .TableOfContents -}}
+<details class="toc-toggle">
+  <summary>
+    <span class="toc-toggle__label">On this page</span>
+    <span class="toc-toggle__hint">Jump to a section</span>
+  </summary>
+  <nav class="toc" aria-label="On this page">
+    {{ .TableOfContents }}
+  </nav>
+</details>
+{{- end -}}

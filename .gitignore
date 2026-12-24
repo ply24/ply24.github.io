@@ -1,0 +1,11 @@
+# Hugo build output
+public/
+resources/_gen/
+.hugo_build.lock
+
+# Local review artifacts (screenshots and verification logs stay local)
+review/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

@@ -1,0 +1,38 @@
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="brand brand--footer" href="{{ site.Home.RelPermalink }}" aria-label="Ply24 home">
+        {{ partial "svg/logo.html" . }}
+        <span class="brand__name">Ply<span class="brand__num">24</span></span>
+      </a>
+      <p>Original, hand-written guides for [Category Name] browser mini-games. No downloads, no cheats — just clear controls, steps, and tips.</p>
+      <p class="site-footer__note">Template preview: text in [brackets] marks placeholders that will be replaced with confirmed details.</p>
+    </div>
+    <nav class="site-footer__col" aria-label="Explore">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="{{ site.Home.RelPermalink }}">Home</a></li>
+        <li><a href="{{ "/games/" | relURL }}">All guides</a></li>
+        <li><a href="{{ "/categories/" | relURL }}">Categories</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer__col" aria-label="Site">
+      <h2>Site</h2>
+      <ul>
+        <li><a href="{{ "/about/" | relURL }}">About</a></li>
+        <li><a href="{{ "/contact/" | relURL }}">Contact</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer__col" aria-label="Legal">
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="{{ "/privacy/" | relURL }}">Privacy Policy</a></li>
+        <li><a href="{{ "/terms/" | relURL }}">Terms of Use</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>&copy; {{ now.Year }} Ply24. All rights reserved.</p>
+    <p>Made for players who read first.</p>
+  </div>
+</footer>

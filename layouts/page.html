@@ -1,0 +1,77 @@
+{{ define "main" }}
+{{ if eq .Section "games" }}
+  {{- $terms := .GetTerms "categories" -}}
+  {{- $crumbs := slice (dict "name" "Home" "url" site.Home.RelPermalink) -}}
+  {{- if $terms -}}
+    {{- $first := index $terms 0 -}}
+    {{- $crumbs = $crumbs | append (dict "name" $first.LinkTitle "url" $first.RelPermalink) -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "name" .Title "url" .RelPermalink) -}}
+
+  <div class="container">
+    <article class="guide">
+      {{ partial "breadcrumbs.html" (dict "items" $crumbs) }}
+
+      <header class="guide-header">
+        <div class="guide-header__meta">
+          {{- range .GetTerms "categories" }}
+          <a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+          {{- end }}
+          <span class="guide-header__updated">Last updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></span>
+        </div>
+        <h1>{{ .Title }}</h1>
+        {{- with .Description }}
+        <p class="guide-header__lead">{{ . }}</p>
+        {{- end }}
+      </header>
+
+      {{ partial "toc-mobile.html" . }}
+
+      {{ partial "game-area.html" . }}
+
+      <div class="guide-layout">
+        <div class="guide-layout__main">
+          {{ partial "ad-slot.html" (dict "type" "inarticle") }}
+          {{- $content := .Content -}}
+          {{- $content = replaceRE "(?s)(<table[^>]*>.*?</table>)" `<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">$1</div>` $content | safeHTML -}}
+          <div class="prose">
+            {{ $content }}
+          </div>
+          {{ partial "ad-slot.html" (dict "type" "inarticle") }}
+        </div>
+
+        <aside class="guide-layout__side" aria-label="Guide sidebar">
+          {{- if .TableOfContents }}
+          <nav class="toc" aria-label="On this page">
+            <h2 class="toc__title">On this page</h2>
+            {{ .TableOfContents }}
+          </nav>
+          {{- end }}
+          {{ partial "ad-slot.html" (dict "type" "sidebar") }}
+        </aside>
+      </div>
+    </article>
+  </div>
+{{ else }}
+  {{- $crumbs := slice
+    (dict "name" "Home" "url" site.Home.RelPermalink)
+    (dict "name" .Title "url" .RelPermalink) -}}
+  <div class="container">
+    <div class="page page--narrow">
+      {{ partial "breadcrumbs.html" (dict "items" $crumbs) }}
+      <article class="page-article">
+        <header class="page-header">
+          <h1>{{ .Title }}</h1>
+          {{- with .Description }}
+          <p class="lead">{{ . }}</p>
+          {{- end }}
+          <p class="meta">Last updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></p>
+        </header>
+        <div class="prose">
+          {{ .Content }}
+        </div>
+      </article>
+    </div>
+  </div>
+{{ end }}
+{{ end }}
