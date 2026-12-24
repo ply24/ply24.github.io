@@ -1,19 +1,23 @@
 # Featured Games — homepage "Featured Games" block.
 #
-# The block stays hidden while `games` is empty. Add real games here after
-# GameDistribution approval, and the homepage section renders automatically
-# as static cards linking to each game's guide at /games/<slug>-guide/.
+# The block stays hidden while `games` is empty. Add real games here and the
+# homepage section renders automatically as static cards: each card shows the
+# game name, genre, licence and tagline, with an external "Play" link to the
+# game's own page and an internal "Read guide" link to its Ply24 guide.
 #
 # Fields per entry (inline table):
 #   title    — display name of the game
-#   slug     — guide slug WITHOUT the "-guide" suffix
-#              (slug = "tile-match" -> links to /games/tile-match-guide/)
-#   provider — short source label shown on the card, e.g. "GameDistribution"
-#   blurb    — one short sentence about the game
+#   tagline  — one short sentence about the game
+#   genre    — short genre label shown on the card
+#   license  — licence label shown on the card (e.g. MIT, AGPL-3.0+)
+#   play_url — external URL where the game runs (opened in a new tab)
+#   guide    — internal path of the matching Ply24 guide, e.g. /games/pipe-puzzle-guide/
+#              (falls back to /games/<slug>-guide/ when omitted)
 #
-# Example (uncomment and replace):
-# games = [
-#   { title = "Tile Match", slug = "tile-match", provider = "GameDistribution", blurb = "Clear the board by matching triples before the tray fills up." },
-# ]
+# No iframes, no scripts: the game itself runs on its own official page.
 
-games = []
+games = [
+  { title = "Hexapipes", tagline = "Hexagonal pipe-rotation puzzle with daily boards. Connect every pipe with no loops.", genre = "Pipe-connection", license = "MIT", play_url = "https://hexapipes.vercel.app/hexagonal/5", guide = "/games/pipe-puzzle-guide/" },
+  { title = "Sokobang", tagline = "Classic box-pushing puzzles (Microban & Sasquatch sets) with big touch controls.", genre = "Box-pushing", license = "AGPL-3.0+", play_url = "https://sokobang.obfusk.dev/", guide = "/games/sokoban-rules-strategy/" },
+  { title = "Kaboom", tagline = "Fair Minesweeper variant with optional no-guess boards, undo, and hints.", genre = "Deduction", license = "MIT", play_url = "https://pwmarcz.pl/kaboom", guide = "/games/minesweeper-tips-strategy/" },
+]

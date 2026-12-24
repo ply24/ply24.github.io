@@ -262,6 +262,11 @@ p {
   font-size: 1rem;
 }
 
+.btn--sm {
+  padding: 9px 16px;
+  font-size: 0.86rem;
+}
+
 /* ---------- Eyebrow ---------- */
 
 .eyebrow {
@@ -916,6 +921,19 @@ p {
   font-size: 0.88rem;
   font-weight: 700;
   margin-top: 4px;
+}
+
+.game-card__license {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.game-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
 }
 
 @media (min-width: 640px) {

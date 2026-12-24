@@ -24,11 +24,13 @@
 {{- $featured := slice -}}
 {{- range hugo.Data.featured_games.games | default slice -}}
   {{- $g := . -}}
-  {{- with site.GetPage (printf "/games/%s-guide/" $g.slug) -}}
+  {{- $guidePath := printf "/games/%s-guide/" ($g.slug | default "") -}}
+  {{- with $g.guide -}}{{- $guidePath = . -}}{{- end -}}
+  {{- with site.GetPage $guidePath -}}
     {{- $featured = $featured | append (dict "page" . "meta" $g) -}}
   {{- end -}}
 {{- end -}}
-{{ "<!-- HOMEPAGE FEATURED GAMES (hidden slot): nothing below renders while data/featured_games.toml has no games — the homepage stays clean and complete without unfinished blocks. To turn this section on after GameDistribution approval: add one inline-table entry to `games` in data/featured_games.toml with title, slug (without the -guide suffix), provider and blurb, and publish its guide at /games/<slug>-guide/. Each card then renders automatically as a static link to /games/<slug>-guide/ (zero JS, no iframes on the homepage). -->" | safeHTML }}
+{{ "<!-- HOMEPAGE FEATURED GAMES: nothing below renders while data/featured_games.toml has no games — the homepage stays clean and complete without unfinished blocks. To add a game: add one inline-table entry to `games` in data/featured_games.toml with title, tagline, genre, license, play_url and guide (the guide path, e.g. /games/pipe-puzzle-guide/; if omitted it falls back to /games/<slug>-guide/). Each card then renders automatically with a Play link to the game's own page (new tab, rel=noopener) and a Read guide link to its Ply24 guide (zero JS, no iframes on the homepage). -->" | safeHTML }}
 {{- with $featured -}}
 <section class="section section--featured" id="featured-games" aria-labelledby="featured-heading">
   <div class="container">
@@ -36,7 +38,7 @@
       <div>
         <p class="eyebrow">Featured games</p>
         <h2 id="featured-heading">Play these right now</h2>
-        <p>Hand-picked browser games from approved partners. Each card opens the Ply24 guide — the game itself runs on the partner's official page.</p>
+        <p>Free open-source browser games we checked ourselves. Press Play to open the game on its own page, or read the Ply24 guide first.</p>
       </div>
       <a class="section-head__link" href="{{ "/games/" | relURL }}">All guides <span aria-hidden="true">&rarr;</span></a>
     </div>
@@ -44,14 +46,19 @@
       {{- range . -}}
         {{- $p := .page -}}
         {{- $m := .meta -}}
-        <a class="game-card" href="{{ $p.RelPermalink }}">
-          <span class="game-card__eyebrow">{{ $m.provider | default "Browser game" }}</span>
+        <article class="game-card">
+          <span class="game-card__eyebrow">{{ $m.genre | default ($m.provider | default "Browser game") }}{{ with $m.license }} <span class="game-card__license">· {{ . }}</span>{{ end }}</span>
           <strong class="game-card__title">{{ $m.title | default $p.Title }}</strong>
-          {{- with $m.blurb }}
+          {{- with ($m.tagline | default $m.blurb) }}
           <span class="game-card__blurb">{{ . }}</span>
           {{- end }}
-          <span class="game-card__more">Read the guide <span aria-hidden="true">&rarr;</span></span>
-        </a>
+          <div class="game-card__actions">
+            {{- with $m.play_url }}
+            <a class="btn btn--primary btn--sm" href="{{ . }}" target="_blank" rel="noopener">Play <span aria-hidden="true">&rarr;</span></a>
+            {{- end }}
+            <a class="btn btn--ghost btn--sm" href="{{ $p.RelPermalink }}">Read guide <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
       {{- end -}}
     </div>
   </div>
